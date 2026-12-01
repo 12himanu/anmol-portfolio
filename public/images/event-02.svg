@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0" stop-color="#7a1414"/>
+      <stop offset="1" stop-color="#140405"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.35" r="0.6">
+      <stop offset="0" stop-color="#f2b36b" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#f2b36b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f2b36b"/>
+      <stop offset="1" stop-color="#f2b36b" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="vig" cx="0.5" cy="0.5" r="0.75">
+      <stop offset="0.55" stop-color="#000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0.75"/>
+    </radialGradient>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#bg)"/>
+  <rect width="100%" height="100%" fill="url(#glow)"/>
+  
+    <g fill="#050404">
+      <ellipse cx="600" cy="742.44" rx="106.02" ry="133.92"/>
+      <path d="M 552.5699999999999 836.1840000000001 L 544.2 932.16
+               C 404.70000000000005 954.48 231.71999999999997 987.96 187.07999999999998 1200
+               L 1012.9200000000001 1200
+               C 968.28 987.96 795.3 954.48 655.8 932.16
+               L 647.4300000000001 836.1840000000001 Z"/>
+    </g>
+    <path d="M 493.98 742.44 A 106.02 133.92 0 0 1 663.612 635.3040000000001" fill="none" stroke="url(#rim)" stroke-width="4.464" opacity="0.8"/>
+  
+  <rect width="100%" height="100%" fill="url(#vig)"/>
+  <rect width="100%" height="100%" filter="url(#grain)" opacity="0.09"/>
+  
+  <text x="48" y="1152" font-family="Menlo, Consolas, monospace" font-size="16.8" fill="#ffffff" opacity="0.45" letter-spacing="2">EVENT 02</text>
+</svg>

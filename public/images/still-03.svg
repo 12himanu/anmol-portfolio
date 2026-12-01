@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0" stop-color="#8a3a16"/>
+      <stop offset="1" stop-color="#2a0f08"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.725" cy="0.35" r="0.6">
+      <stop offset="0" stop-color="#e9a25a" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#e9a25a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e9a25a"/>
+      <stop offset="1" stop-color="#e9a25a" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="vig" cx="0.5" cy="0.5" r="0.75">
+      <stop offset="0.55" stop-color="#000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0.75"/>
+    </radialGradient>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#bg)"/>
+  <rect width="100%" height="100%" fill="url(#glow)"/>
+  
+    <g fill="#050404">
+      <ellipse cx="1160" cy="488.196" rx="95.41799999999999" ry="120.52799999999999"/>
+      <path d="M 1117.313 572.5656 L 1109.78 658.9440000000001
+               C 984.23 679.032 828.548 709.164 788.3720000000001 900
+               L 1531.628 900
+               C 1491.452 709.164 1335.77 679.032 1210.22 658.9440000000001
+               L 1202.687 572.5656 Z"/>
+    </g>
+    <path d="M 1064.582 488.196 A 95.41799999999999 120.52799999999999 0 0 1 1217.2508 391.77360000000004" fill="none" stroke="url(#rim)" stroke-width="4.0176" opacity="0.8"/>
+  
+  <rect width="100%" height="100%" fill="url(#vig)"/>
+  <rect width="100%" height="100%" filter="url(#grain)" opacity="0.09"/>
+  
+  <text x="64" y="836" font-family="Menlo, Consolas, monospace" font-size="22.400000000000002" fill="#ffffff" opacity="0.45" letter-spacing="2">FILM STILL 03</text>
+</svg>

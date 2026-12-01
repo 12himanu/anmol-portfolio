@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1200" viewBox="0 0 800 1200">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0" stop-color="#6b1f33"/>
+      <stop offset="1" stop-color="#1a070c"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.35" r="0.6">
+      <stop offset="0" stop-color="#f0a3a8" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#f0a3a8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f0a3a8"/>
+      <stop offset="1" stop-color="#f0a3a8" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="vig" cx="0.5" cy="0.5" r="0.75">
+      <stop offset="0.55" stop-color="#000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0.75"/>
+    </radialGradient>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#bg)"/>
+  <rect width="100%" height="100%" fill="url(#glow)"/>
+  
+    <g fill="#050404">
+      <ellipse cx="400" cy="698.1600000000001" rx="116.28" ry="146.88"/>
+      <path d="M 347.98 800.9760000000001 L 338.8 906.24
+               C 185.8 930.72 -3.920000000000016 967.44 -52.879999999999995 1200
+               L 852.88 1200
+               C 803.9200000000001 967.44 614.2 930.72 461.2 906.24
+               L 452.02 800.9760000000001 Z"/>
+    </g>
+    <path d="M 283.72 698.1600000000001 A 116.28 146.88 0 0 1 469.76800000000003 580.6560000000001" fill="none" stroke="url(#rim)" stroke-width="4.896" opacity="0.8"/>
+  
+  <rect width="100%" height="100%" fill="url(#vig)"/>
+  <rect width="100%" height="100%" filter="url(#grain)" opacity="0.09"/>
+  <text x="50%" y="1032" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="88" fill="#f0a3a8" letter-spacing="1.76">PAPER BOATS</text>
+         <text x="50%" y="156" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="19.2" fill="#f0a3a8" opacity="0.8" letter-spacing="9.6">ANMOL KC</text>
+  
+</svg>

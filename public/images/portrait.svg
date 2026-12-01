@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1500" viewBox="0 0 1200 1500">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0" stop-color="#5a4314"/>
+      <stop offset="1" stop-color="#120d05"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.35" r="0.6">
+      <stop offset="0" stop-color="#e2c27a" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#e2c27a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e2c27a"/>
+      <stop offset="1" stop-color="#e2c27a" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="vig" cx="0.5" cy="0.5" r="0.75">
+      <stop offset="0.55" stop-color="#000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0.75"/>
+    </radialGradient>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#bg)"/>
+  <rect width="100%" height="100%" fill="url(#glow)"/>
+  
+    <g fill="#050404">
+      <ellipse cx="600" cy="699.2700000000001" rx="185.535" ry="234.35999999999999"/>
+      <path d="M 516.9975 863.3220000000001 L 502.35 1031.28
+               C 258.225 1070.34 -44.49000000000001 1128.9299999999998 -122.61000000000001 1500
+               L 1322.6100000000001 1500
+               C 1244.49 1128.9299999999998 941.775 1070.34 697.65 1031.28
+               L 683.0025 863.3220000000001 Z"/>
+    </g>
+    <path d="M 414.46500000000003 699.2700000000001 A 185.535 234.35999999999999 0 0 1 711.321 511.7820000000001" fill="none" stroke="url(#rim)" stroke-width="7.812" opacity="0.8"/>
+  
+  <rect width="100%" height="100%" fill="url(#vig)"/>
+  <rect width="100%" height="100%" filter="url(#grain)" opacity="0.09"/>
+  
+  <text x="48" y="1452" font-family="Menlo, Consolas, monospace" font-size="16.8" fill="#ffffff" opacity="0.45" letter-spacing="2">PLACEHOLDER · PORTRAIT</text>
+</svg>

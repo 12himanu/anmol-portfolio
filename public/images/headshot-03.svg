@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1500" viewBox="0 0 1200 1500">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0" stop-color="#6b1f33"/>
+      <stop offset="1" stop-color="#1a070c"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.35" r="0.6">
+      <stop offset="0" stop-color="#f0a3a8" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#f0a3a8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f0a3a8"/>
+      <stop offset="1" stop-color="#f0a3a8" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="vig" cx="0.5" cy="0.5" r="0.75">
+      <stop offset="0.55" stop-color="#000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0.75"/>
+    </radialGradient>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#bg)"/>
+  <rect width="100%" height="100%" fill="url(#glow)"/>
+  
+    <g fill="#050404">
+      <ellipse cx="600" cy="737.4000000000001" rx="176.7" ry="223.2"/>
+      <path d="M 520.95 893.6400000000001 L 507 1053.6000000000001
+               C 274.5 1090.8000000000002 -13.800000000000068 1146.6000000000001 -88.20000000000005 1500
+               L 1288.2 1500
+               C 1213.8000000000002 1146.6000000000001 925.5 1090.8000000000002 693 1053.6000000000001
+               L 679.05 893.6400000000001 Z"/>
+    </g>
+    <path d="M 423.3 737.4000000000001 A 176.7 223.2 0 0 1 706.02 558.8400000000001" fill="none" stroke="url(#rim)" stroke-width="7.44" opacity="0.8"/>
+  
+  <rect width="100%" height="100%" fill="url(#vig)"/>
+  <rect width="100%" height="100%" filter="url(#grain)" opacity="0.09"/>
+  
+  <text x="48" y="1452" font-family="Menlo, Consolas, monospace" font-size="16.8" fill="#ffffff" opacity="0.45" letter-spacing="2">HEADSHOT 03</text>
+</svg>
