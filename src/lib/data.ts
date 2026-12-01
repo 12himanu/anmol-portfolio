@@ -90,19 +90,21 @@ const allProjects = cache(async () => {
 
 export const getProfile = cache(async (): Promise<Profile> => {
   const p = await (await db()).findGlobal({ slug: "profile", depth: 1 });
-  const heroImage = image(p.heroImage, `${p.name}`);
+  // Before the profile is first saved (fresh database) the global is empty: fall back to neutral defaults
+  const name = p.name || [p.firstName, p.lastName].filter(Boolean).join(" ") || "Portfolio";
+  const heroImage = image(p.heroImage, name);
   const reelPoster = image(p.showreel?.poster, "Showreel cover");
   return {
-    name: p.name,
-    firstName: p.firstName,
-    lastName: p.lastName,
-    tagline: p.tagline,
+    name,
+    firstName: p.firstName || name.split(" ")[0],
+    lastName: p.lastName || name.split(" ").slice(1).join(" "),
+    tagline: p.tagline || "",
     roles: p.roles ?? [],
     location: p.location ?? "",
-    shortBio: p.shortBio,
+    shortBio: p.shortBio || "",
     bio: (p.bio ?? []).map((b) => b.text),
-    portrait: image(p.portrait, `Portrait of ${p.name}`),
-    aboutImage: image(p.aboutImage, p.name),
+    portrait: image(p.portrait, `Portrait of ${name}`),
+    aboutImage: image(p.aboutImage, name),
     heroImage,
     heroVideo: video(p.heroVideo, heroImage),
     showreel: {
@@ -117,7 +119,7 @@ export const getProfile = cache(async (): Promise<Profile> => {
     contacts: (p.contacts ?? []).map((c) => ({ label: c.label, name: c.name, email: c.email, phone: str(c.phone) })),
     socials: (p.socials ?? []).map((s) => ({ platform: s.platform, handle: s.handle ?? "", url: s.url })),
     pressKitUrl: fileUrl(p.pressKit),
-    quote: { text: p.quote?.text ?? "", author: p.quote?.author ?? p.name },
+    quote: { text: p.quote?.text ?? "", author: p.quote?.author || name },
   };
 });
 
@@ -127,9 +129,9 @@ export const getSettings = cache(async (): Promise<SiteSettings> => {
     siteName: s.siteName || "Portfolio",
     siteUrl: (s.siteUrl || process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/$/, ""),
     footerNote: str(s.footerNote),
-    metaTitle: s.metaTitle,
+    metaTitle: s.metaTitle || s.siteName || "Portfolio",
     titleTemplate: s.titleTemplate || `%s | ${s.siteName}`,
-    metaDescription: s.metaDescription,
+    metaDescription: s.metaDescription || "",
     keywords: s.keywords ?? [],
     ogImage: optImage(s.ogImage),
     twitterHandle: str(s.twitterHandle),

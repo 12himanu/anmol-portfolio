@@ -31,17 +31,20 @@ export default async function PressPage() {
       <PageHeader
         eyebrow={header.eyebrow}
         title={<Heading text={header.heading} />}
-        intro={header.intro ?? `${wins} ${wins === 1 ? "win" : "wins"} and ${awards.length - wins} ${awards.length - wins === 1 ? "nomination" : "nominations"} so far, plus interviews, reviews and features.`}
+        intro={
+          header.intro ??
+          `${wins} ${wins === 1 ? "win" : "wins"} and ${awards.length - wins} ${awards.length - wins === 1 ? "nomination" : "nominations"} so far, plus interviews, reviews and features.`
+        }
       >
         {profile.pressKitUrl ? (
           <Button href={profile.pressKitUrl} variant="solid" external>
             Download press kit
           </Button>
-        ) : (
+        ) : pressContact ? (
           <Button href={`mailto:${pressContact.email}?subject=Press%20kit%20request`} variant="solid" external>
             Request press kit
           </Button>
-        )}
+        ) : null}
       </PageHeader>
 
       {/* Awards */}
@@ -52,7 +55,10 @@ export default async function PressPage() {
         </h2>
         <Reveal as="ul" stagger={0.06} className="mt-10">
           {awards.map((a) => (
-            <li key={a.id} className="group grid grid-cols-[4.5rem_1fr] gap-x-4 gap-y-2 border-t border-line py-7 last:border-b sm:grid-cols-[6rem_1fr_1fr_auto] sm:items-center">
+            <li
+              key={a.id}
+              className="group grid grid-cols-[4.5rem_1fr] gap-x-4 gap-y-2 border-t border-line py-7 last:border-b sm:grid-cols-[6rem_1fr_1fr_auto] sm:items-center"
+            >
               <span className="font-display text-xl text-muted">{a.year}</span>
               <p className="font-display text-title transition-colors duration-500 group-hover:text-accent">{a.title}</p>
               <p className="col-start-2 text-paper/60 sm:col-start-auto">
@@ -109,13 +115,15 @@ export default async function PressPage() {
       </section>
 
       {/* Press contact */}
-      <section className="section-y container-x text-center">
-        <p className="eyebrow text-muted">Media enquiries</p>
-        <p className="mt-6 font-display text-headline font-light">{pressContact.name}</p>
-        <a href={`mailto:${pressContact.email}`} className="mt-4 inline-block text-lead text-accent hover:underline">
-          {pressContact.email}
-        </a>
-      </section>
+      {pressContact && (
+        <section className="section-y container-x text-center">
+          <p className="eyebrow text-muted">Media enquiries</p>
+          <p className="mt-6 font-display text-headline font-light">{pressContact.name}</p>
+          <a href={`mailto:${pressContact.email}`} className="mt-4 inline-block text-lead text-accent hover:underline">
+            {pressContact.email}
+          </a>
+        </section>
+      )}
     </>
   );
 }
