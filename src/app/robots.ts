@@ -1,9 +1,11 @@
 import type { MetadataRoute } from "next";
-import { site } from "@/lib/site";
+import { getSettings } from "@/lib/data";
 
-export default function robots(): MetadataRoute.Robots {
+export default async function robots(): Promise<MetadataRoute.Robots> {
+  const s = await getSettings();
   return {
-    rules: [{ userAgent: "*", allow: "/", disallow: ["/admin"] }],
-    sitemap: `${site.url}/sitemap.xml`,
+    // "Hide from search engines" in Site settings blocks everything (staging / pre-launch)
+    rules: s.noIndex ? [{ userAgent: "*", disallow: "/" }] : [{ userAgent: "*", allow: "/", disallow: ["/admin", "/api"] }],
+    sitemap: `${s.siteUrl}/sitemap.xml`,
   };
 }

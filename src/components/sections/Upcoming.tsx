@@ -5,12 +5,12 @@ import SectionLabel from "@/components/ui/SectionLabel";
 import SplitHeading from "@/components/ui/SplitHeading";
 import { formatDate } from "@/lib/format";
 
-export default function Upcoming({ projects }: { projects: Project[] }) {
+export default function Upcoming({ projects, index = "08" }: { projects: Project[]; index?: string }) {
   if (!projects.length) return null;
   return (
     <section className="section-y bg-ink-2" aria-labelledby="upcoming-title">
       <div className="container-x">
-        <SectionLabel index="08">Coming soon</SectionLabel>
+        <SectionLabel index={index}>Coming soon</SectionLabel>
         <SplitHeading as="h2" className="mt-6 font-display text-display font-light">
           <span id="upcoming-title">
             What&rsquo;s <em className="text-accent">next</em>

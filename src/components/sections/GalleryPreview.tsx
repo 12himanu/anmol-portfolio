@@ -14,13 +14,13 @@ const layout = [
   "col-span-6 md:col-span-4 md:col-start-6 aspect-square md:-mt-10",
 ];
 
-export default function GalleryPreview({ items }: { items: GalleryItem[] }) {
+export default function GalleryPreview({ items, index = "06" }: { items: GalleryItem[]; index?: string }) {
   const frames = items.slice(0, 6);
   return (
     <section className="section-y container-x" aria-labelledby="gallery-title">
       <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
         <div>
-          <SectionLabel index="06">Gallery</SectionLabel>
+          <SectionLabel index={index}>Gallery</SectionLabel>
           <SplitHeading as="h2" className="mt-6 font-display text-display font-light">
             <span id="gallery-title">
               In <em className="text-accent">frame</em>

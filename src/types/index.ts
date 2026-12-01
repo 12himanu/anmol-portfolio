@@ -66,6 +66,8 @@ export interface Project {
   /** ISO date, used for upcoming releases */
   releaseDate?: string;
   featured?: boolean;
+  /** Per-project SEO overrides from the dashboard */
+  seo?: Seo;
 }
 
 export type GalleryCategory = "headshot" | "still" | "bts" | "event";
@@ -159,4 +161,43 @@ export interface Profile {
   /** Optional link to a downloadable EPK / press kit PDF */
   pressKitUrl?: string;
   quote: { text: string; author: string };
+}
+
+export interface Seo {
+  title?: string;
+  description?: string;
+  image?: ImageAsset;
+}
+
+export interface NavItem {
+  label: string;
+  href: string;
+}
+
+/** Site-wide settings (dashboard → Site settings) */
+export interface SiteSettings {
+  siteName: string;
+  siteUrl: string;
+  footerNote?: string;
+  metaTitle: string;
+  titleTemplate: string;
+  metaDescription: string;
+  keywords: string[];
+  ogImage?: ImageAsset;
+  twitterHandle?: string;
+  googleVerification?: string;
+  noIndex: boolean;
+  nav: NavItem[];
+  experience: { preloader: boolean; smoothScroll: boolean; customCursor: boolean; grain: boolean; heroVideo: boolean };
+  web3formsKey?: string;
+}
+
+export type HomeSectionKey = "about" | "showreel" | "works" | "watch" | "quote" | "brands" | "gallery" | "recognition" | "upcoming" | "contact";
+
+/** Per-page settings (dashboard → Page settings) */
+export interface PageSettings {
+  key: string;
+  header: { eyebrow?: string; heading?: string; intro?: string };
+  sections: HomeSectionKey[];
+  seo: Seo;
 }

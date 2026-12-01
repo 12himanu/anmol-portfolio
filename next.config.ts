@@ -1,10 +1,11 @@
 import type { NextConfig } from "next";
+import { withPayload } from "@payloadcms/next/withPayload";
 
 const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
-    // Add remote hosts here when media moves to a CDN (Phase 2: Cloudinary / S3).
-    remotePatterns: [],
+    // Uploaded media served from Vercel Blob in production
+    remotePatterns: [{ protocol: "https", hostname: "*.public.blob.vercel-storage.com" }],
   },
   poweredByHeader: false,
   // Videos are large and rarely change: let browsers and the CDN cache them (revalidated daily).
@@ -20,4 +21,4 @@ const nextConfig: NextConfig = {
   distDir: process.env.NEXT_DIST_DIR ?? ".next",
 };
 
-export default nextConfig;
+export default withPayload(nextConfig, { devBundleServerPackages: false });

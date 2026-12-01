@@ -13,3 +13,7 @@ npm-debug.log*
 
 # raw downloaded footage (rebuild with scripts/fetch-free-videos.mjs)
 assets-src/video/
+
+# Dashboard data (local database + uploaded files)
+/payload.db*
+/media/

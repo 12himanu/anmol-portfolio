@@ -6,7 +6,7 @@ import Button from "@/components/ui/Button";
 import Counter from "@/components/ui/Counter";
 import SectionLabel from "@/components/ui/SectionLabel";
 
-export default function AboutTeaser({ profile }: { profile: Profile }) {
+export default function AboutTeaser({ profile, index = "01" }: { profile: Profile; index?: string }) {
   return (
     <section className="section-y container-x" aria-labelledby="about-title">
       <div className="grid gap-12 md:grid-cols-12 md:gap-8">
@@ -17,7 +17,7 @@ export default function AboutTeaser({ profile }: { profile: Profile }) {
 
         <div className="flex flex-col justify-between md:col-span-6 md:col-start-7">
           <div>
-            <SectionLabel index="01">About</SectionLabel>
+            <SectionLabel index={index}>About</SectionLabel>
             <SplitHeading as="h2" className="mt-8 font-display text-headline font-light" >
               <span id="about-title">
                 Characters who carry <em className="text-accent">quiet storms</em>, played with honesty.

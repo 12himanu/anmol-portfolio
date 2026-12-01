@@ -1,62 +1,67 @@
-# Actor Portfolio: Anmol KC (Phase 1, static)
+# Actor Portfolio: Anmol KC
 
 A cinematic, fully responsive portfolio and brand site for an actor.
-Built with **Next.js 15 (App Router) · TypeScript · Tailwind CSS v4 · GSAP (ScrollTrigger + SplitText) · Lenis · Motion**.
+Built with **Next.js 15 (App Router) · TypeScript · Tailwind CSS v4 · GSAP (ScrollTrigger + SplitText) · Lenis · Motion**, with a **Payload CMS 3** dashboard at `/admin`.
 
-> ⚠️ **All content is sample data.** Film titles, awards, press, brands and contacts are placeholders written for the demo, and the images are generated placeholder art. Replace everything with verified material from the actor or his management before going live.
-
-## Run it
+> ⚠️ **All content is sample data.** Film titles, awards, press, brands and contacts are placeholders written for the demo, and the images are generated placeholder art. Replace everything with verified material from the actor or his m## Run it
 
 ```bash
 npm install
-npm run dev      # http://localhost:3000
-npm run build    # production build (all pages are pre-rendered static HTML)
-npm start
+cp .env.example .env.local   # set PAYLOAD_SECRET (and SEED_ADMIN_* for a first admin account)
+npm run migrate              # create / update the database tables
+npm run seed                 # optional: import the demo content and media
+npm run dev                  # site: http://localhost:3000 · dashboard: http://localhost:3000/admin
+npm run build && npm start   # production
 ```
 
-## Editing content (Phase 1)
+After changing a collection or global in `src/payload/`: `npm run generate:types`, `npm run generate:importmap` (if admin components changed) and `npm run migrate:create -- <name>`, then commit the new file in `src/migrations/`.
 
-All content lives in typed files under `src/content/`:
+## Editing content (dashboard)
 
-| File | What it holds |
+Everything on the site is edited at `/admin`. Saving re-renders the affected pages within seconds (`src/payload/hooks/revalidate.ts`); pages stay pre-rendered and fast.
+
+| Dashboard | What it holds |
 |---|---|
-| `profile.ts` | name, tagline, bio, stats, timeline, skills, contacts, socials, showreel, quote |
-| `projects.ts` | filmography (films, series, TV, music videos, upcoming releases) |
-| `gallery.ts` | headshots, stills, behind-the-scenes, events |
-| `videos.ts` | video library: showreel, trailers, campaign films, BTS (self-hosted MP4 or YouTube id) |
-| `brands.ts` | brand partnerships & campaigns |
-| `press.ts` | awards and press coverage |
+| **Inbox → Enquiries** | messages from the contact form (status: new / replied / archived, private notes, one-click reply) |
+| **Profile** | name, tagline, bio, stats, timeline, skills, contacts, socials, hero video, showreel, quote, press kit |
+| **Projects** | filmography (films, series, TV, music videos, upcoming releases), trailers, stills, per-project SEO |
+| **Videos / Gallery / Brands / Awards / Press** | the video library, photos, partnerships, awards and coverage |
+| **Pages** | the header (eyebrow, heading, intro) and SEO of each page; the order and visibility of home sections |
+| **Site settings** | default SEO, Open Graph image, menu, effects (preloader, smooth scroll, cursor, grain, hero video), Web3Forms key, "hide from search engines" |
+| **Users** | admins (everything) and editors (content only) |
 
-- **Images:** drop real photos into `public/images/` (JPG/WEBP are best) and update the `src` paths. Next.js optimises them automatically.
-- **Video (the site is video-first):** drop MP4s (H.264) into `public/video/` with the same names to replace the demo cuts:
-  - `hero.mp4` (16:9, ~20s, muted loop) + `hero-mobile.mp4` (9:16 cut for phones)
-  - `showreel.mp4` + `showreel-preview.mp4` (short muted loop shown inline)
-  - `trailer-<slug>.mp4`, `loop-<slug>.mp4` (720p background loop) and `preview-<slug>.mp4` (360p hover preview)
-  - Or use YouTube: set `profile.showreel.youtubeId` / a project's `trailerYoutubeId` (the iframe loads only when played).
-  - Keep ambient loops small: 720p, no audio, `crf 28–30`, `-movflags +faststart`.
-- **Press kit:** add `public/press-kit.pdf` and set `profile.pressKitUrl = "/press-kit.pdf"`.
-- **Contact form:** copy `.env.example` to `.env.local` and add a free Web3Forms key.
-- **Temporary demo imagery** (all to be replaced with the actor's real photos):
+- Page headings support `*word*` for the gold italic accent, e.g. `Selected *work*`. Empty fields fall back to the defaults in each page file.
+- **Video (the site is video-first):** upload MP4s (H.264) to a project's trailer, the profile's hero/showreel, or the Videos collection. Each has slots for the full video, a short muted **preview** (360p, hover) and a background **loop** (720p); the hero also takes a 9:16 **mobile** cut. Or paste a YouTube id (the iframe loads only when played). Keep ambient loops small: 720p, no audio, `crf 28–30`, `-movflags +faststart`.
+- **Contact form:** every message is saved in **Inbox → Enquiries** (validated server-side, honeypot, 5 messages per 10 minutes per visitor). Add a free Web3Forms key in Site settings to also get each message by email.
+- **Search engines:** the demo seed turns on *Hide the whole site from search engines* (robots.txt disallows everything). Turn it off in Site settings at launch.
+- **Temporary demo imagery** (imported by `npm run seed` from `public/images` and `public/video`; all to be replaced with the actor's real material):
   - `scripts/generate-photos.mjs`: AI stand-in photos (Pollinations/Gemini key in `.env.local`). Prompts describe a generic actor, never a real person.
   - `scripts/fetch-free-photos.mjs`: free CC0 / public-domain photos from Openverse. Sources are listed in `public/images/CREDITS.json`.
-  - `scripts/fetch-free-videos.mjs` + `scripts/build-videos.mjs`: free footage from Wikimedia Commons (credits in `public/video/CREDITS.json`) cut with Ken Burns moves over the photos into the hero loop, showreel, trailers and previews (needs ffmpeg).
-  - `scripts/compose-assets.mjs`: builds the film posters (graded photo + title type), backdrops and brand shots from the images above.
-  - Any slot without a `.jpg` falls back to the SVG art from `scripts/generate-placeholders.mjs`.
-  - Real photos: drop `<name>.jpg` into `public/images/` with the same name. It's picked up automatically.
+  - `scripts/fetch-free-videos.mjs` + `scripts/build-videos.mjs`: free footage from Wikimedia Commons (credits in `public/video/CREDITS.json`) cut with Ken Burns moves into the hero loop, showreel, trailers and previews (needs ffmpeg).
+  - `scripts/compose-assets.mjs`: builds the film posters, backdrops and brand shots from the images above.
 
 ## Structure
 
 ```
 src/
-  app/            routes: /, /work, /work/[slug], /gallery, /about, /press, /contact, 404, sitemap, robots, OG image
+  app/
+    (frontend)/   the website: /, /work, /work/[slug], /videos, /gallery, /about, /press, /contact, 404, OG image
+    (payload)/    the dashboard (/admin) and its REST + GraphQL API (/api)
+    sitemap.ts, robots.ts
   components/
     layout/       SmoothScroll (Lenis), Preloader, Navbar + mobile menu, Footer, custom Cursor
-    sections/     Hero, AboutTeaser, Showreel, SelectedWorks (pinned horizontal scroll), Brands, GalleryPreview,
-                  QuoteScrub, Recognition, Upcoming, ContactCTA, WorkGrid, GalleryGrid, ContactForm
-    ui/           SplitHeading, Reveal, RevealImage, Magnetic, Button, Marquee, Counter, Media, ShowreelModal…
-  content/        sample content (CMS-shaped)
-  lib/            data.ts (data access layer), gsap.ts, seo.ts, site.ts, labels.ts
-  types/          content types (mirror the future CMS collections)
+    sections/     Hero, AboutTeaser, Showreel, SelectedWorks (pinned horizontal scroll), VideoWall, Brands, GalleryPreview,
+                  QuoteScrub, Recognition, Upcoming, ContactCTA, WorkGrid, VideoGrid, GalleryGrid, ContactForm
+    ui/           SplitHeading, Heading, Reveal, RevealImage, Magnetic, Button, Marquee, Counter, Media, ShowreelModal…
+  payload/        CMS collections, globals, access rules, hooks and admin components
+  payload.config.ts
+  migrations/     database migrations (run automatically on production start)
+  seed/           demo content + the import script
+  lib/            data.ts (data access layer: CMS → plain types), page.ts (page headers/SEO), seo.ts, gsap.ts
+  types/          plain content types used by the UI (components never import CMS types)
+```
+
+ future CMS collections)
 ```
 
 ## Video performance
@@ -75,11 +80,11 @@ src/
 
 ## Deploy
 
-Push to GitHub, import the repo on **Vercel**, and set `NEXT_PUBLIC_SITE_URL` (plus the Web3Forms key). No other config is needed.
+Push to GitHub and import the repo on **Vercel**. Set these environment variables:
 
-## Phase 2: dashboard (planned)
+- `NEXT_PUBLIC_SITE_URL`: the public URL (canonical links, sitemap, Open Graph). Can also be set in Site settings.
+- `PAYLOAD_SECRET`: a long random string.
+- `DATABASE_URI` + `DATABASE_AUTH_TOKEN`: a **Turso / libSQL** database (`libsql://<db>.turso.io`). Migrations run on start.
+- `BLOB_READ_WRITE_TOKEN`: **Vercel Blob** storage for uploads (large videos upload straight from the browser).
 
-1. Add **Payload CMS 3** inside this Next.js app (`/admin`), with **PostgreSQL** (Neon/Supabase) and **Cloudinary/S3** for media.
-2. Create collections that match `src/types` (Profile, Projects, Gallery, Brands, Awards, Press).
-3. Replace the function bodies in `src/lib/data.ts` with Payload queries. **No UI component needs to change.**
-4. Point `ContactForm` at an API route that stores enquiries in the dashboard.
+Then open `/admin` to create the first admin account (or run `npm run seed` against the production database once).

@@ -2,11 +2,7 @@
 
 import { useRef } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
-
-const KEY = "intro-seen";
-
-/** Inline script (runs before paint) so returning visitors never see the preloader flash. */
-export const introScript = `(function(){var d=document.documentElement;d.classList.add('js');try{if(sessionStorage.getItem('${KEY}')||matchMedia('(prefers-reduced-motion: reduce)').matches){d.dataset.intro='seen'}}catch(e){}})();`;
+import { INTRO_KEY as KEY } from "./intro";
 
 function finish() {
   document.documentElement.dataset.intro = "done";

@@ -20,12 +20,12 @@ export function useScrollLock() {
   };
 }
 
-export default function SmoothScroll({ children }: { children: ReactNode }) {
+export default function SmoothScroll({ children, enabled = true }: { children: ReactNode; enabled?: boolean }) {
   const [lenis, setLenis] = useState<Lenis | null>(null);
   const pathname = usePathname();
 
   useEffect(() => {
-    if (prefersReducedMotion()) return;
+    if (!enabled || prefersReducedMotion()) return;
 
     const instance = new Lenis({ lerp: 0.09, wheelMultiplier: 1, anchors: true });
     instance.on("scroll", ScrollTrigger.update);
@@ -39,7 +39,7 @@ export default function SmoothScroll({ children }: { children: ReactNode }) {
       instance.destroy();
       setLenis(null);
     };
-  }, []);
+  }, [enabled]);
 
   // Reset scroll on route change and recalc triggers once new content is in.
   useEffect(() => {
