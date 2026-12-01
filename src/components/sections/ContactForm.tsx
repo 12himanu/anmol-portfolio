@@ -2,50 +2,78 @@
 
 import { useState, type FormEvent } from "react";
 import { AnimatePresence, motion } from "motion/react";
+import { ENQUIRY_TYPES } from "@/payload/sections";
+import { submitEnquiry, type EnquiryResult } from "@/app/(frontend)/contact/actions";
 
-const ACCESS_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_KEY;
-const enquiryTypes = ["Casting / Film", "Brand partnership", "Press & media", "Event appearance", "Other"];
-
-type Status = "idle" | "sending" | "sent" | "error";
+type Status = "idle" | "sending" | "sent" | "error" | "invalid" | "rate-limited";
 
 /**
- * Contact form. With NEXT_PUBLIC_WEB3FORMS_KEY set it posts to Web3Forms (no backend needed).
- * Without a key it opens the visitor's email app with the message pre-filled.
- * Phase 2: point this at an API route that stores enquiries in the dashboard.
+ * Contact form. Every message is saved in the dashboard (Inbox → Enquiries) by a server action.
+ * With a Web3Forms key (Site settings) the team also gets an email for each message.
+ * If saving fails and there is no key, it opens the visitor’s email app with the message pre-filled.
  */
-export default function ContactForm({ fallbackEmail }: { fallbackEmail: string }) {
+export default function ContactForm({ fallbackEmail, accessKey }: { fallbackEmail: string; accessKey?: string }) {
   const [status, setStatus] = useState<Status>("idle");
-  const [type, setType] = useState(enquiryTypes[0]);
+  const [type, setType] = useState<string>(ENQUIRY_TYPES[0]);
+
+  function openMailApp(data: FormData) {
+    const subject = encodeURIComponent(`[${type}] Enquiry from ${data.get("name")}`);
+    const body = encodeURIComponent(
+      `${data.get("message")}
+
+— ${data.get("name")}
+${data.get("email")}${data.get("company") ? `
+${data.get("company")}` : ""}`,
+    );
+    window.location.href = `mailto:${fallbackEmail}?subject=${subject}&body=${body}`;
+  }
+
+  async function notifyByEmail(data: FormData) {
+    if (!accessKey) return false;
+    const mail = new FormData();
+    for (const k of ["name", "email", "company", "message"]) mail.append(k, String(data.get(k) ?? ""));
+    mail.append("access_key", accessKey);
+    mail.append("subject", `[${type}] New enquiry from the website`);
+    mail.append("enquiry_type", type);
+    try {
+      const res = await fetch("https://api.web3forms.com/submit", { method: "POST", body: mail });
+      return Boolean((await res.json()).success);
+    } catch {
+      return false;
+    }
+  }
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget;
     const data = new FormData(form);
     if (data.get("botcheck")) return; // honeypot
-
-    if (!ACCESS_KEY) {
-      const subject = encodeURIComponent(`[${type}] Enquiry from ${data.get("name")}`);
-      const body = encodeURIComponent(
-        `${data.get("message")}\n\n— ${data.get("name")}\n${data.get("email")}${data.get("company") ? `\n${data.get("company")}` : ""}`,
-      );
-      window.location.href = `mailto:${fallbackEmail}?subject=${subject}&body=${body}`;
-      return;
-    }
+    data.set("type", type);
 
     setStatus("sending");
+    let saved: EnquiryResult;
     try {
-      data.append("access_key", ACCESS_KEY);
-      data.append("subject", `[${type}] New enquiry from the website`);
-      data.append("enquiry_type", type);
-      const res = await fetch("https://api.web3forms.com/submit", { method: "POST", body: data });
-      const json = await res.json();
-      if (json.success) {
-        setStatus("sent");
-        form.reset();
-      } else setStatus("error");
+      saved = await submitEnquiry(data);
     } catch {
-      setStatus("error");
+      saved = { ok: false, error: "server" };
     }
+
+    if (saved.ok) {
+      void notifyByEmail(data); // best effort: the message is already in the dashboard
+      setStatus("sent");
+      form.reset();
+      return;
+    }
+    if (saved.error !== "server") return setStatus(saved.error);
+
+    // The dashboard is unreachable: fall back to email
+    if (await notifyByEmail(data)) {
+      setStatus("sent");
+      form.reset();
+    } else if (!accessKey) {
+      setStatus("idle");
+      openMailApp(data);
+    } else setStatus("error");
   }
 
   const field =
@@ -58,7 +86,7 @@ export default function ContactForm({ fallbackEmail }: { fallbackEmail: string }
       <fieldset>
         <legend className="eyebrow text-[0.65rem] text-muted">I&rsquo;m reaching out about</legend>
         <div className="mt-5 flex flex-wrap gap-2">
-          {enquiryTypes.map((t) => (
+          {ENQUIRY_TYPES.map((t) => (
             <button
               key={t}
               type="button"
@@ -115,6 +143,11 @@ export default function ContactForm({ fallbackEmail }: { fallbackEmail: string }
           {status === "sent" && (
             <motion.p key="ok" role="status" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="text-accent">
               Thank you. The team will be in touch soon.
+            </motion.p>
+          )}
+          {(status === "invalid" || status === "rate-limited") && (
+            <motion.p key="warn" role="alert" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="text-red-300">
+              {status === "invalid" ? "Please add your name, a valid email and a message." : "You’ve sent a few messages already. Please try again in a few minutes."}
             </motion.p>
           )}
           {status === "error" && (

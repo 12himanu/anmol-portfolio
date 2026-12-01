@@ -2,21 +2,38 @@
   "name": "actor-portfolio",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
   "scripts": {
-    "dev": "next dev",
+    "dev": "cross-env NODE_OPTIONS=--no-deprecation next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "payload": "cross-env NODE_OPTIONS=--no-deprecation payload",
+    "generate:types": "cross-env NODE_OPTIONS=--no-deprecation payload generate:types",
+    "generate:importmap": "cross-env NODE_OPTIONS=--no-deprecation payload generate:importmap",
+    "migrate": "cross-env NODE_OPTIONS=--no-deprecation payload migrate",
+    "migrate:create": "cross-env NODE_OPTIONS=--no-deprecation payload migrate:create",
+    "seed": "cross-env NODE_OPTIONS=--no-deprecation payload run src/seed/index.ts"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",
+    "@payloadcms/db-sqlite": "^3.94.2",
+    "@payloadcms/next": "^3.94.2",
+    "@payloadcms/plugin-seo": "^3.94.2",
+    "@payloadcms/richtext-lexical": "^3.94.2",
+    "@payloadcms/storage-vercel-blob": "^3.94.2",
+    "@payloadcms/ui": "^3.94.2",
+    "cross-env": "^10.1.0",
+    "graphql": "^16.15.0",
     "gsap": "^3.13.0",
     "lenis": "^1.3.0",
     "motion": "^12.23.0",
-    "next": "^15.5.0",
+    "next": "^15.4.11",
+    "payload": "^3.94.2",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
     "server-only": "^0.0.1",
+    "sharp": "^0.35.6",
     "yet-another-react-lightbox": "^3.25.0"
   },
   "devDependencies": {
@@ -26,8 +43,9 @@
     "@types/react": "^19.1.0",
     "@types/react-dom": "^19.1.0",
     "eslint": "^9.0.0",
-    "eslint-config-next": "^15.5.0",
+    "eslint-config-next": "^15.4.11",
     "tailwindcss": "^4.1.0",
+    "tsx": "^4.23.15",
     "typescript": "^5.6.0"
   }
 }

@@ -1,9 +1,8 @@
 import Link from "next/link";
-import { nav } from "@/lib/site";
-import type { Profile } from "@/types";
+import type { NavItem, Profile } from "@/types";
 import BackToTop from "./BackToTop";
 
-export default function Footer({ profile }: { profile: Profile }) {
+export default function Footer({ profile, nav, note }: { profile: Profile; nav: NavItem[]; note?: string }) {
   const year = new Date().getFullYear();
   const primary = profile.contacts[0];
 
@@ -11,6 +10,8 @@ export default function Footer({ profile }: { profile: Profile }) {
     <footer className="relative overflow-hidden border-t border-line bg-ink-2">
       <div className="container-x grid gap-14 pb-10 pt-20 md:grid-cols-12 md:pt-28">
         <div className="md:col-span-5">
+          {primary && (
+            <>
           <p className="eyebrow text-muted">Representation</p>
           <p className="mt-5 font-display text-title">{primary.name}</p>
           <a href={`mailto:${primary.email}`} className="mt-3 block text-paper/80 transition-colors hover:text-accent">
@@ -20,6 +21,8 @@ export default function Footer({ profile }: { profile: Profile }) {
             <a href={`tel:${primary.phone.replace(/\s/g, "")}`} className="mt-1 block text-paper/60 transition-colors hover:text-accent">
               {primary.phone}
             </a>
+          )}
+            </>
           )}
         </div>
 
@@ -58,9 +61,7 @@ export default function Footer({ profile }: { profile: Profile }) {
       </div>
 
       <div className="container-x flex flex-col items-start justify-between gap-4 border-t border-line py-6 text-xs text-muted sm:flex-row sm:items-center">
-        <p>
-          © {year} {profile.name}. All rights reserved.
-        </p>
+        <p>{note || `© ${year} ${profile.name}. All rights reserved.`}</p>
         <BackToTop />
       </div>
     </footer>

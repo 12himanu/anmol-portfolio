@@ -1,18 +1,18 @@
 import type { MetadataRoute } from "next";
-import { getAllProjects } from "@/lib/data";
-import { site } from "@/lib/site";
+import { getAllProjects, getSettings } from "@/lib/data";
+import { PAGE_KEYS } from "@/payload/sections";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const projects = await getAllProjects();
+  const [projects, s] = await Promise.all([getAllProjects(), getSettings()]);
   const now = new Date();
-  const pages = ["", "/work", "/videos", "/gallery", "/about", "/press", "/contact"].map((p) => ({
-    url: `${site.url}${p}`,
+  const pages = PAGE_KEYS.map(({ path }) => ({
+    url: `${s.siteUrl}${path === "/" ? "" : path}`,
     lastModified: now,
     changeFrequency: "monthly" as const,
-    priority: p === "" ? 1 : 0.8,
+    priority: path === "/" ? 1 : 0.8,
   }));
   return [
     ...pages,
-    ...projects.map((p) => ({ url: `${site.url}/work/${p.slug}`, lastModified: now, changeFrequency: "yearly" as const, priority: 0.6 })),
+    ...projects.map((p) => ({ url: `${s.siteUrl}/work/${p.slug}`, lastModified: now, changeFrequency: "yearly" as const, priority: 0.6 })),
   ];
 }

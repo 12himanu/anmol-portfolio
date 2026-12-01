@@ -7,7 +7,7 @@ import AmbientVideo from "@/components/ui/AmbientVideo";
 import ShowreelModal from "@/components/ui/ShowreelModal";
 import SectionLabel from "@/components/ui/SectionLabel";
 
-export default function Showreel({ profile }: { profile: Profile }) {
+export default function Showreel({ profile, index = "02" }: { profile: Profile; index?: string }) {
   const root = useRef<HTMLElement>(null);
   const [open, setOpen] = useState(false);
 
@@ -41,7 +41,7 @@ export default function Showreel({ profile }: { profile: Profile }) {
   return (
     <section ref={root} className="relative pb-[clamp(5rem,12vw,11rem)]" aria-label="Showreel">
       <div className="container-x mb-8 flex items-end justify-between">
-        <SectionLabel index="02">Showreel</SectionLabel>
+        <SectionLabel index={index}>Showreel</SectionLabel>
         <span className="eyebrow text-[0.65rem] text-muted">{profile.showreel.duration}</span>
       </div>
 

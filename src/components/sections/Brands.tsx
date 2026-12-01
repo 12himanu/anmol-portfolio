@@ -5,14 +5,14 @@ import SectionLabel from "@/components/ui/SectionLabel";
 import SplitHeading from "@/components/ui/SplitHeading";
 import Reveal from "@/components/ui/Reveal";
 
-export default function Brands({ brands }: { brands: Brand[] }) {
+export default function Brands({ brands, index = "05" }: { brands: Brand[]; index?: string }) {
   const featured = brands.filter((b) => b.featured && b.image);
 
   return (
     <section className="section-y relative bg-ink-2" aria-labelledby="brands-title">
       <div className="container-x grid gap-8 md:grid-cols-12">
         <div className="md:col-span-7">
-          <SectionLabel index="05">Brand & endorsements</SectionLabel>
+          <SectionLabel index={index}>Brand & endorsements</SectionLabel>
           <SplitHeading as="h2" className="mt-6 font-display text-display font-light">
             <span id="brands-title">
               The face <em className="text-accent">behind</em> the brands

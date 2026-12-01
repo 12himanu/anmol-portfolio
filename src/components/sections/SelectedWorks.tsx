@@ -11,7 +11,7 @@ import SectionLabel from "@/components/ui/SectionLabel";
 import SplitHeading from "@/components/ui/SplitHeading";
 
 
-export default function SelectedWorks({ projects }: { projects: Project[] }) {
+export default function SelectedWorks({ projects, index = "03" }: { projects: Project[]; index?: string }) {
   const root = useRef<HTMLElement>(null);
   const track = useRef<HTMLDivElement>(null);
   const [hover, setHover] = useState<string | null>(null);
@@ -71,7 +71,7 @@ export default function SelectedWorks({ projects }: { projects: Project[] }) {
     <section ref={root} className="relative flex min-h-[100svh] flex-col justify-center overflow-hidden py-24 lg:py-0" aria-labelledby="works-title">
       <div className="container-x mb-10 flex flex-col gap-6 md:flex-row md:items-end md:justify-between lg:mb-14">
         <div>
-          <SectionLabel index="03">Selected work</SectionLabel>
+          <SectionLabel index={index}>Selected work</SectionLabel>
           <SplitHeading as="h2" className="mt-6 font-display text-display font-light">
             <span id="works-title">
               On <em className="text-accent">screen</em>

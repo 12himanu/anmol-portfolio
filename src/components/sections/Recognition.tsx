@@ -4,7 +4,7 @@ import SplitHeading from "@/components/ui/SplitHeading";
 import Reveal from "@/components/ui/Reveal";
 import Button from "@/components/ui/Button";
 
-export default function Recognition({ awards, press }: { awards: Award[]; press: PressItem[] }) {
+export default function Recognition({ awards, press, index = "07" }: { awards: Award[]; press: PressItem[]; index?: string }) {
   const quotes = press.filter((p) => p.quote).slice(0, 3);
 
   return (
@@ -12,7 +12,7 @@ export default function Recognition({ awards, press }: { awards: Award[]; press:
       <div className="grid gap-12 lg:grid-cols-12">
         <div className="lg:col-span-4">
           <div className="lg:sticky lg:top-32">
-            <SectionLabel index="07">Recognition</SectionLabel>
+            <SectionLabel index={index}>Recognition</SectionLabel>
             <SplitHeading as="h2" className="mt-6 font-display text-display font-light">
               <span id="awards-title">
                 Awards <em className="text-accent">&amp;</em> press

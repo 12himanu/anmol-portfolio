@@ -4,11 +4,10 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { nav } from "@/lib/site";
-import type { Social } from "@/types";
+import type { NavItem, Social } from "@/types";
 import { useScrollLock } from "./SmoothScroll";
 
-export default function Navbar({ name, socials, email }: { name: string; socials: Social[]; email: string }) {
+export default function Navbar({ name, socials, email, nav }: { name: string; socials: Social[]; email: string; nav: NavItem[] }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
