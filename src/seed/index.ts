@@ -10,6 +10,7 @@
 import path from "node:path";
 import { existsSync } from "node:fs";
 import { getPayload, type Payload } from "payload";
+import { sql } from "@payloadcms/db-sqlite";
 import config from "@payload-config";
 import type { ImageAsset, VideoAsset } from "@/types";
 import { profile } from "./content/profile";
@@ -19,8 +20,11 @@ import { brands } from "./content/brands";
 import { awards, press } from "./content/press";
 import { videos } from "./content/videos";
 
-const FORCE = process.argv.includes("--force");
+// `payload run` does not pass CLI flags through, so SEED_FORCE=1 works too
+const FORCE = process.argv.includes("--force") || process.env.SEED_FORCE === "1";
 const PUBLIC = path.resolve(process.cwd(), "public");
+// Copied into each call ({ ...ctx }): Payload uses the object as the request context, and the storage
+// plugin caches the uploaded file on it, so a shared object would re-upload the first file every time.
 const ctx = { disableRevalidate: true };
 
 const CONTENT = ["projects", "videos", "gallery", "brands", "awards", "press", "pages", "media"] as const;
@@ -36,7 +40,7 @@ async function upload(payload: Payload, src: string | undefined, alt = ""): Prom
     console.warn("  missing file", src);
     return undefined;
   }
-  const doc = await payload.create({ collection: "media", data: { alt }, filePath, context: ctx });
+  const doc = await payload.create({ collection: "media", data: { alt }, filePath, context: { ...ctx } });
   media.set(src, doc.id);
   return doc.id;
 }
@@ -60,11 +64,21 @@ async function main() {
 
   const existing = await payload.count({ collection: "projects" });
   if (existing.totalDocs > 0 && !FORCE) {
-    console.log("Database already has content. Run `npm run seed -- --force` to replace it.");
+    console.log("Database already has content. Run with SEED_FORCE=1 (e.g. `npx cross-env SEED_FORCE=1 npm run seed`) to replace it.");
     process.exit(0);
   }
   if (FORCE) {
-    for (const c of CONTENT) await payload.delete({ collection: c, where: { id: { exists: true } }, context: ctx });
+    // The Profile (and its history) requires a portrait image, so the database refuses to delete that image.
+    // Remove the Profile record first; it is recreated below. Child tables go with it (ON DELETE CASCADE).
+    await payload.db.deleteVersions({ globalSlug: "profile", where: {} });
+    await payload.db.drizzle.run(sql`DELETE FROM \`profile\``);
+    // Bulk delete works one page at a time: repeat until each collection is empty
+    for (const c of CONTENT) {
+      while ((await payload.count({ collection: c })).totalDocs > 0) {
+        const res = await payload.delete({ collection: c, where: { id: { exists: true } }, context: { ...ctx } });
+        if (res.errors.length) throw new Error(`Could not clear ${c}: ${res.errors[0].message}`);
+      }
+    }
     console.log("Cleared existing content");
   }
 
@@ -83,7 +97,7 @@ async function main() {
     const backdrop = await image(payload, p.backdrop);
     const doc = await payload.create({
       collection: "projects",
-      context: ctx,
+      context: { ...ctx },
       data: {
         title: p.title,
         slug: p.slug,
@@ -114,7 +128,7 @@ async function main() {
   for (const [i, v] of videos.filter((v) => v.category !== "showreel" && !v.project).entries()) {
     await payload.create({
       collection: "videos",
-      context: ctx,
+      context: { ...ctx },
       data: {
         title: v.title,
         subtitle: v.subtitle,
@@ -135,7 +149,7 @@ async function main() {
   for (const [i, g] of gallery.entries()) {
     await payload.create({
       collection: "gallery",
-      context: ctx,
+      context: { ...ctx },
       data: { image: (await image(payload, g.image)) as number, caption: g.caption, category: g.category, order: i },
     });
   }
@@ -144,18 +158,18 @@ async function main() {
   for (const [i, b] of brands.entries()) {
     await payload.create({
       collection: "brands",
-      context: ctx,
+      context: { ...ctx },
       data: { name: b.name, campaign: b.campaign, year: b.year, description: b.description, featured: b.featured ?? false, order: i, image: (await image(payload, b.image)) as number },
     });
   }
-  for (const a of awards) await payload.create({ collection: "awards", context: ctx, data: { title: a.title, event: a.event, year: a.year, project: a.project, result: a.result } });
-  for (const p of press) await payload.create({ collection: "press", context: ctx, data: { title: p.title, outlet: p.outlet, date: p.date, kind: p.kind, url: p.url, quote: p.quote } });
+  for (const a of awards) await payload.create({ collection: "awards", context: { ...ctx }, data: { title: a.title, event: a.event, year: a.year, project: a.project, result: a.result } });
+  for (const p of press) await payload.create({ collection: "press", context: { ...ctx }, data: { title: p.title, outlet: p.outlet, date: p.date, kind: p.kind, url: p.url, quote: p.quote } });
   console.log("✓ brands, awards, press");
 
   // Profile
   await payload.updateGlobal({
     slug: "profile",
-    context: ctx,
+    context: { ...ctx },
     data: {
       name: profile.name,
       firstName: profile.firstName,
@@ -189,7 +203,7 @@ async function main() {
   // Site settings
   await payload.updateGlobal({
     slug: "settings",
-    context: ctx,
+    context: { ...ctx },
     data: {
       siteName: "Anmol KC",
       siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "",
@@ -230,7 +244,7 @@ async function main() {
   for (const pg of pages) {
     await payload.create({
       collection: "pages",
-      context: ctx,
+      context: { ...ctx },
       data: {
         key: pg.key,
         label: pg.label,

@@ -62,6 +62,8 @@ export default buildConfig({
     // Store uploads on Vercel Blob when deployed (set BLOB_READ_WRITE_TOKEN); local disk otherwise.
     vercelBlobStorage({
       enabled: Boolean(process.env.BLOB_READ_WRITE_TOKEN),
+      // Same database schema with or without the token (otherwise local and production migrations differ)
+      alwaysInsertFields: true,
       collections: { media: true },
       token: process.env.BLOB_READ_WRITE_TOKEN || "",
       clientUploads: true,
